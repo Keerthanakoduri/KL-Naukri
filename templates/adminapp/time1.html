@@ -1,0 +1,53 @@
+{% extends 'navbar/adminnavbar.html' %}
+{% load static %}
+
+{% block body %}
+
+<div class="container text-center">
+  <div class="row">
+
+    <!-- INPUT COLUMN -->
+    <div class="col" style="background-color: aliceblue; padding:20px;">
+      <h1>Time Zone</h1>
+      <h3>Input Block</h3>
+      <br>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="klu" class="form-control"
+               placeholder="Enter Timezone (e.g. Asia/Kolkata)" required />
+        <br>
+
+        <div class="d-grid gap-2">
+          <button class="btn btn-primary" type="submit">
+            Get Current Time
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- OUTPUT COLUMN -->
+    <div class="col" style="background-color: bisque; padding:20px;">
+      <h3>Output Block</h3>
+      <br>
+
+      {% if time %}
+        <h4>Current Time:</h4>
+        <p style="font-size:20px; font-weight:bold;">
+          {{ time }}
+        </p>
+      {% endif %}
+
+      {% if error %}
+        <p style="color:red; font-weight:bold;">
+          {{ error }}
+        </p>
+      {% endif %}
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
